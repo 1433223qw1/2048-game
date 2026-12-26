@@ -3,47 +3,91 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>2048 数字挑战</title>
+<meta name="theme-color" content="#17152d">
+<title>2048 · 技能道具版</title>
 <style>
-:root{--bg:#faf8ef;--ink:#776e65;--board:#bbada0;--empty:#cdc1b4;--tile2:#eee4da;--tile4:#ede0c8;--tile8:#f2b179;--tile16:#f59563;--tile32:#f67c5f;--tile64:#f65e3b;--tile128:#edcf72;--tile256:#edcc61;--tile512:#edc850;--tile1024:#edc53f;--tile2048:#edc22e}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;justify-content:center;padding:22px 14px 36px}
-main{width:min(100%,470px)}header{display:flex;align-items:center;justify-content:space-between;gap:12px}h1{font-size:clamp(42px,12vw,68px);line-height:1;margin:0;font-weight:850;letter-spacing:-4px}.scores{display:flex;gap:7px}.score{background:#bbada0;color:white;border-radius:6px;min-width:70px;padding:7px 12px;text-align:center;font-weight:800;font-size:22px}.score small{display:block;font-size:10px;letter-spacing:1px;color:#eee4da}
-.sub{display:flex;justify-content:space-between;align-items:center;margin:18px 0 12px;font-size:14px;gap:10px}.sub strong{font-size:16px}.buttons{display:flex;gap:8px}button{border:0;border-radius:6px;background:#8f7a66;color:white;font-weight:750;padding:10px 13px;font-size:14px;cursor:pointer;touch-action:manipulation}button:active{transform:scale(.97)}
-.board{background:var(--board);padding:10px;border-radius:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;aspect-ratio:1;touch-action:none;user-select:none}
-.cell{background:var(--empty);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:clamp(25px,8vw,43px);font-weight:850;color:var(--ink);letter-spacing:-1px}
-.cell[data-v="2"]{background:var(--tile2)}.cell[data-v="4"]{background:var(--tile4)}.cell[data-v="8"]{background:var(--tile8);color:#fff}.cell[data-v="16"]{background:var(--tile16);color:#fff}.cell[data-v="32"]{background:var(--tile32);color:#fff}.cell[data-v="64"]{background:var(--tile64);color:#fff}.cell[data-v="128"],.cell[data-v="256"],.cell[data-v="512"]{background:var(--tile128);color:#fff;font-size:clamp(21px,6vw,34px)}.cell[data-v="1024"],.cell[data-v="2048"]{background:var(--tile2048);color:#fff;font-size:clamp(18px,5vw,29px)}.cell.big{background:#3c3a32;color:white;font-size:clamp(16px,4.5vw,25px)}
-.message{margin:16px 0 8px;line-height:1.55;font-size:14px}.message b{color:#5f554b}.hint{text-align:center;font-size:12px;opacity:.75;margin-top:12px}.overlay{position:fixed;inset:0;background:#faf8efdf;display:none;align-items:center;justify-content:center;padding:24px}.overlay.show{display:flex}.modal{background:white;border-radius:12px;padding:28px;text-align:center;box-shadow:0 8px 40px #0002;max-width:320px}.modal h2{font-size:32px;margin:0 0 8px}.modal p{margin:0 0 18px}
-@media(max-width:360px){.board{gap:7px;padding:7px}.score{min-width:61px;padding:6px 8px}.sub{font-size:12px}}
+:root{--bg:#111326;--panel:#1c203b;--panel2:#252b4b;--ink:#f4f5ff;--muted:#aeb5d5;--gold:#ffd166;--cyan:#63e6e2;--pink:#ff7eb6;--board:#343957;--empty:#252b46}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% -10%,#343d70 0,#171a32 42%,#101224 100%);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;justify-content:center;padding:18px 12px 30px}
+main{width:min(100%,490px)}header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.brand h1{font-size:clamp(42px,12vw,64px);line-height:.9;margin:0;font-weight:950;letter-spacing:-4px;background:linear-gradient(120deg,#fff,var(--cyan),var(--gold));color:transparent;background-clip:text}.brand small{display:block;color:var(--muted);font-weight:700;letter-spacing:2px;margin-top:7px}.scores{display:flex;gap:7px}.score{background:linear-gradient(145deg,#30395e,#222945);border:1px solid #56618a;border-radius:12px;min-width:74px;padding:8px 10px;text-align:center;font-size:21px;font-weight:900;box-shadow:0 5px 16px #0003}.score small{display:block;font-size:10px;color:var(--muted);letter-spacing:1px}
+.panel{background:#1b2039d9;border:1px solid #465078;border-radius:16px;padding:12px;margin:12px 0;box-shadow:0 8px 24px #0002}.topline{display:flex;align-items:center;justify-content:space-between;gap:8px}.tag{color:var(--gold);font-size:12px;font-weight:800}.desc{font-size:13px;color:var(--muted);line-height:1.5;margin-top:6px}.btnrow{display:flex;gap:7px;flex-wrap:wrap}button{border:1px solid #58648e;border-radius:10px;background:linear-gradient(145deg,#38446d,#293253);color:white;font-weight:800;padding:10px 12px;font-size:13px;cursor:pointer;touch-action:manipulation}button:active{transform:scale(.97)}button.primary{background:linear-gradient(135deg,#08a6a4,#2876c7);border-color:#64e5e0}button.gold{background:linear-gradient(135deg,#d99526,#a75a26);border-color:#ffda81}button:disabled{opacity:.35;filter:grayscale(1);cursor:not-allowed}
+.board-wrap{position:relative}.board{background:linear-gradient(145deg,#41496d,#2d3454);padding:9px;border-radius:15px;border:1px solid #66719a;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;aspect-ratio:1;touch-action:none;user-select:none;box-shadow:0 14px 35px #0005}.cell{background:var(--empty);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:clamp(24px,8vw,42px);font-weight:950;letter-spacing:-1px;color:#e9edff;transition:background .12s,transform .12s;position:relative}.cell[data-v="2"]{background:#dce8f0;color:#26354a}.cell[data-v="4"]{background:#b9d9e7;color:#26354a}.cell[data-v="8"]{background:#53c7c6;color:#102d40}.cell[data-v="16"]{background:#38a9bf;color:white}.cell[data-v="32"]{background:#4386d6;color:white}.cell[data-v="64"]{background:#625fd0;color:white}.cell[data-v="128"]{background:#9a69d6;color:white;font-size:clamp(20px,6vw,34px)}.cell[data-v="256"]{background:#d36bb4;color:white;font-size:clamp(20px,6vw,34px)}.cell[data-v="512"]{background:#e77e85;color:white;font-size:clamp(20px,6vw,34px)}.cell[data-v="1024"],.cell[data-v="2048"]{background:linear-gradient(135deg,#ffdf70,#f29b39);color:#452b26;font-size:clamp(17px,5vw,29px);box-shadow:inset 0 0 12px #fff8}.cell.big{background:linear-gradient(135deg,#fff0a8,#f4a340);color:#442b20;font-size:clamp(15px,4.2vw,24px)}.cell.selected{outline:3px solid var(--gold);transform:scale(.95);box-shadow:0 0 0 4px #ffd16655}.board.shake{animation:shake .25s}@keyframes shake{25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+.tools{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:10px}.tool{padding:9px 3px;min-width:0;text-align:center;position:relative}.tool .emoji{font-size:22px;display:block}.tool small{font-size:10px;display:block;color:#e0e5ff;margin-top:3px}.count{position:absolute;right:3px;top:2px;background:#ffda75;color:#422d1c;border-radius:20px;min-width:17px;height:17px;font-size:10px;line-height:17px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.stat{background:#252b49;border-radius:10px;padding:8px;text-align:center}.stat b{display:block;font-size:17px}.stat small{color:var(--muted);font-size:10px}.message{min-height:22px;text-align:center;color:var(--cyan);font-size:13px;font-weight:750;margin:10px 0 2px}.hint{text-align:center;color:var(--muted);font-size:11px;line-height:1.5;margin-top:10px}
+.overlay{position:fixed;inset:0;background:#080b1bdc;display:none;align-items:center;justify-content:center;padding:20px;z-index:5;backdrop-filter:blur(5px)}.overlay.show{display:flex}.modal{background:linear-gradient(145deg,#293354,#1a2039);border:1px solid #7480a8;border-radius:20px;padding:25px;text-align:center;box-shadow:0 20px 70px #0008;max-width:340px;width:100%}.modal h2{font-size:29px;margin:0 0 8px;color:var(--gold)}.modal p{color:#d5daf0;line-height:1.55;margin:0 0 18px}.modal .btnrow{justify-content:center}
+.achievements{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.achievement{font-size:11px;border-radius:20px;padding:5px 8px;background:#2a3151;color:#aeb5d5;border:1px solid #424c73}.achievement.done{color:#ffe39b;border-color:#b58a43;background:#453923}
+@media(max-width:370px){body{padding:12px 8px}.panel{padding:9px}.board{gap:6px;padding:7px}.tools{gap:4px}.tool{padding:8px 1px}.score{min-width:63px;padding:6px}.scores{gap:5px}}
 </style>
 </head>
 <body>
 <main>
-<header><h1>2048</h1><div class="scores"><div class="score"><small>分数</small><span id="score">0</span></div><div class="score"><small>最高分</small><span id="best">0</span></div></div></header>
-<div class="sub"><div><strong>合并数字，挑战 2048！</strong><br>相同数字相撞时会合并。</div><div class="buttons"><button id="new">新游戏</button></div></div>
-<div class="board" id="board" aria-label="2048 游戏棋盘"></div>
-<p class="message"><b>玩法：</b>用键盘方向键，或在手机屏幕上向上、下、左、右滑动。把相同数字合并，看看能否得到 <b>2048</b>！</p>
-<div class="hint">每次移动后会出现一个新的 2 或 4。祝你好运！</div>
+<header><div class="brand"><h1>2048</h1><small>POWER-UP EDITION · 技能挑战</small></div><div class="scores"><div class="score"><small>当前分数</small><span id="score">0</span></div><div class="score"><small>最高分</small><span id="best">0</span></div></div></header>
+<section class="panel">
+ <div class="topline"><b>合并数字，解锁更高境界！</b><span class="tag" id="level">LV.1 新手</span></div>
+ <div class="desc">相同数字合并得分。滑动棋盘移动方块；道具可以帮你突破困局。</div>
+ <div class="btnrow" style="margin-top:10px"><button class="primary" id="new">＋ 新游戏</button><button id="pause">Ⅱ 暂停</button><button id="sound">🔊 音效开</button><button id="daily">📅 每日挑战</button></div>
+</section>
+<div class="board-wrap"><div class="board" id="board" aria-label="2048 游戏棋盘"></div></div>
+<section class="panel">
+ <div class="topline"><b>✨ 技能道具</b><span class="tag" id="coins">🪙 0 金币</span></div>
+ <div class="desc" id="toolhint">选择道具后，按提示点击棋盘目标格。</div>
+ <div class="tools">
+  <button class="tool" id="hammer"><span class="emoji">🔨</span>神锤<small>清除一格</small><span class="count" id="hammerN">2</span></button>
+  <button class="tool" id="wand"><span class="emoji">🪄</span>魔法棒<small>数字翻倍</small><span class="count" id="wandN">2</span></button>
+  <button class="tool" id="undo"><span class="emoji">⏪</span>时光倒流<small>撤销一步</small><span class="count" id="undoN">3</span></button>
+  <button class="tool" id="lightning"><span class="emoji">⚡</span>闪电<small>清除一行</small><span class="count" id="lightningN">1</span></button>
+  <button class="tool" id="shield"><span class="emoji">🛡️</span>护盾<small>免死一次</small><span class="count" id="shieldN">1</span></button>
+ </div>
+</section>
+<section class="panel">
+ <div class="stats"><div class="stat"><b id="moves">0</b><small>移动次数</small></div><div class="stat"><b id="combo">0</b><small>连续合并</small></div><div class="stat"><b id="besttile">2</b><small>最大方块</small></div></div>
+ <div class="message" id="message">准备好了吗？开始挑战！</div>
+ <div class="desc">🏅 成就</div><div class="achievements" id="achievements"></div>
+</section>
+<p class="hint">手机：在棋盘上滑动 · 电脑：使用方向键或 WASD<br>道具：先点道具，再按提示点击方块或行。进度、金币和道具会保存在本机浏览器。</p>
 </main>
-<div class="overlay" id="overlay"><div class="modal"><h2 id="endtitle">游戏结束</h2><p id="endtext"></p><button id="again">再玩一局</button></div></div>
+<div class="overlay show" id="overlay"><div class="modal"><h2 id="modalTitle">2048 技能挑战</h2><p id="modalText">合并数字，使用技能道具，冲击 2048！你的游戏进度会自动保存在本机。</p><div class="btnrow"><button class="primary" id="startBtn">开始游戏</button><button id="continueBtn">继续上次</button></div></div></div>
 <script>
 (()=> {
- const $=id=>document.getElementById(id), boardEl=$('board');
- let grid,score,best=Number(localStorage.getItem('2048-best')||0),won=false,over=false;
- $('best').textContent=best;
- function empty(){return Array.from({length:4},()=>Array(4).fill(0))}
- function addTile(){let cells=[];for(let r=0;r<4;r++)for(let c=0;c<4;c++)if(!grid[r][c])cells.push([r,c]);if(!cells.length)return;let [r,c]=cells[Math.floor(Math.random()*cells.length)];grid[r][c]=Math.random()<.9?2:4}
- function draw(){boardEl.innerHTML='';for(let r=0;r<4;r++)for(let c=0;c<4;c++){let v=grid[r][c],d=document.createElement('div');d.className='cell'+(v>2048?' big':'');d.dataset.v=v||'';d.textContent=v||'';boardEl.appendChild(d)}$('score').textContent=score;$('best').textContent=best}
- function start(){grid=empty();score=0;won=false;over=false;$('overlay').classList.remove('show');addTile();addTile();draw()}
- function slide(line){let a=line.filter(x=>x),out=[];for(let i=0;i<a.length;i++){if(a[i]===a[i+1]){let v=a[i]*2;out.push(v);score+=v;i++}else out.push(a[i])}while(out.length<4)out.push(0);return out}
- function move(dir){if(over)return;let before=JSON.stringify(grid),next=empty();for(let i=0;i<4;i++){let line=[];for(let j=0;j<4;j++){let r,c;if(dir==='left'){r=i;c=j}else if(dir==='right'){r=i;c=3-j}else if(dir==='up'){r=j;c=i}else{r=3-j;c=i}line.push(grid[r][c])}let result=slide(line);for(let j=0;j<4;j++){let r,c;if(dir==='left'){r=i;c=j}else if(dir==='right'){r=i;c=3-j}else if(dir==='up'){r=j;c=i}else{r=3-j;c=i}next[r][c]=result[j]}}
- grid=next;if(JSON.stringify(grid)===before){score=Number($('score').textContent);return}addTile();if(score>best){best=score;localStorage.setItem('2048-best',best)}draw();if(!won&&grid.some(row=>row.includes(2048))){won=true;showEnd('太棒了！','你成功合成了 2048！还可以继续挑战更高分。')}else if(!canMove()){over=true;showEnd('再接再厉！','棋盘已经没有可移动的位置了。你的得分是 '+score+'。')}}
- function canMove(){for(let r=0;r<4;r++)for(let c=0;c<4;c++){if(!grid[r][c])return true;if(c<3&&grid[r][c]===grid[r][c+1])return true;if(r<3&&grid[r][c]===grid[r+1][c])return true}return false}
- function showEnd(title,txt){$('endtitle').textContent=title;$('endtext').textContent=txt;$('overlay').classList.add('show')}
- document.addEventListener('keydown',e=>{let map={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down'};if(map[e.key]){e.preventDefault();move(map[e.key])}});
- let startX=0,startY=0;boardEl.addEventListener('touchstart',e=>{let t=e.changedTouches[0];startX=t.clientX;startY=t.clientY},{passive:true});boardEl.addEventListener('touchend',e=>{let t=e.changedTouches[0],dx=t.clientX-startX,dy=t.clientY-startY;if(Math.max(Math.abs(dx),Math.abs(dy))<25)return;move(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'))},{passive:true});
- let pointer=null;boardEl.addEventListener('pointerdown',e=>{pointer=[e.clientX,e.clientY]});boardEl.addEventListener('pointerup',e=>{if(!pointer)return;let dx=e.clientX-pointer[0],dy=e.clientY-pointer[1];pointer=null;if(Math.max(Math.abs(dx),Math.abs(dy))<25)return;move(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'))});
- $('new').onclick=start;$('again').onclick=start;start();
+const $=id=>document.getElementById(id), boardEl=$('board'), KEY='2048-power-save-v1';
+let grid,score=0,best=Number(localStorage.getItem('2048-power-best')||0),moves=0,combo=0,maxTile=2,paused=false,over=false,won=false,sound=true,activeTool='',history=[],shieldUsed=false,coins=Number(localStorage.getItem('2048-power-coins')||0),dailyMode=false;
+let stock={hammer:2,wand:2,undo:3,lightning:1,shield:1},shieldArmed=false;
+let achievements={first:false,tile512:false,tile2048:false,score1000:false,combo5:false};
+$('best').textContent=best;
+const empty=()=>Array.from({length:4},()=>Array(4).fill(0));
+function save(){localStorage.setItem(KEY,JSON.stringify({grid,score,moves,combo,maxTile,stock,coins,achievements,won,shieldUsed}));localStorage.setItem('2048-power-best',best);localStorage.setItem('2048-power-coins',coins)}
+function load(){try{let s=JSON.parse(localStorage.getItem(KEY));if(s&&s.grid){({grid,score,moves,combo,maxTile,stock,coins,achievements,won,shieldUsed}=s);return true}}catch(e){}return false}
+function beep(freq=440,dur=.07){if(!sound)return;try{let c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=freq;o.connect(g);g.connect(c.destination);g.gain.value=.045;o.start();o.stop(c.currentTime+dur);o.onended=()=>c.close()}catch(e){}}
+function addTile(){let cells=[];for(let r=0;r<4;r++)for(let c=0;c<4;c++)if(!grid[r][c])cells.push([r,c]);if(!cells.length)return;let [r,c]=cells[Math.floor(Math.random()*cells.length)];grid[r][c]=Math.random()<.9?2:4}
+function snapshot(){history.push(JSON.stringify({grid,score,moves,combo,maxTile}));if(history.length>12)history.shift()}
+function draw(){boardEl.innerHTML='';for(let r=0;r<4;r++)for(let c=0;c<4;c++){let v=grid[r][c],d=document.createElement('div');d.className='cell'+(v>2048?' big':'');d.dataset.v=v||'';d.dataset.r=r;d.dataset.c=c;d.textContent=v||'';if(activeTool==='hammer'||activeTool==='wand')d.title='点击使用道具';d.addEventListener('click',()=>cellAction(r,c));boardEl.appendChild(d)}
+$('score').textContent=score;$('best').textContent=best;$('moves').textContent=moves;$('combo').textContent=combo;$('besttile').textContent=maxTile;$('coins').textContent='🪙 '+coins+' 金币';
+for(let k of Object.keys(stock))$(k+'N').textContent=stock[k];$('level').textContent='LV.'+(1+Math.floor(score/500))+' '+(score>=3000?'大师':score>=1500?'高手':score>=500?'进阶':'新手');
+$('sound').textContent=sound?'🔊 音效开':'🔇 音效关';$('pause').textContent=paused?'▶ 继续':'Ⅱ 暂停';
+renderAchievements();save()}
+function renderAchievements(){let names=[['first','初次合并'],['tile512','达到 512'],['tile2048','合成 2048'],['score1000','得分 1000'],['combo5','五连合并']];$('achievements').innerHTML='';names.forEach(([k,n])=>{let d=document.createElement('span');d.className='achievement'+(achievements[k]?' done':'');d.textContent=(achievements[k]?'🏆 ':'🔒 ')+n;$('achievements').appendChild(d)})}
+function start(){grid=empty();score=0;moves=0;combo=0;maxTile=2;over=false;won=false;paused=false;activeTool='';history=[];shieldUsed=false;dailyMode=false;stock={hammer:2,wand:2,undo:3,lightning:1,shield:1};addTile();addTile();$('overlay').classList.remove('show');$('message').textContent='新挑战开始！';draw()}
+function slide(line){let a=line.filter(x=>x),out=[],merged=false;for(let i=0;i<a.length;i++){if(a[i]===a[i+1]){let v=a[i]*2;out.push(v);score+=v;maxTile=Math.max(maxTile,v);merged=true;i++}else out.push(a[i])}while(out.length<4)out.push(0);return {out,merged}}
+function canMove(){for(let r=0;r<4;r++)for(let c=0;c<4;c++){if(!grid[r][c])return true;if(c<3&&grid[r][c]===grid[r][c+1])return true;if(r<3&&grid[r][c]===grid[r+1][c])return true}return false}
+function move(dir){if(paused||over||activeTool)return;let before=JSON.stringify(grid),prior={grid:grid.map(row=>row.slice()),score,moves,combo,maxTile},next=empty(),mergedAny=false,oldScore=score;
+for(let i=0;i<4;i++){let line=[];for(let j=0;j<4;j++){let r,c;if(dir==='left'){r=i;c=j}else if(dir==='right'){r=i;c=3-j}else if(dir==='up'){r=j;c=i}else{r=3-j;c=i}line.push(grid[r][c])}
+let res=slide(line);mergedAny=mergedAny||res.merged;for(let j=0;j<4;j++){let r,c;if(dir==='left'){r=i;c=j}else if(dir==='right'){r=i;c=3-j}else if(dir==='up'){r=j;c=i}else{r=3-j;c=i}next[r][c]=res.out[j]}}
+if(JSON.stringify(next)===before){score=oldScore;return}history.push(JSON.stringify(prior));if(history.length>12)history.shift();grid=next;moves++;if(mergedAny){combo++;coins+=Math.max(1,Math.floor((score-oldScore)/8));beep(660,.1);achievements.first=true;if(combo>=5)achievements.combo5=true}else{combo=0;beep(300,.04)}
+addTile();if(score>best)best=score;if(maxTile>=512)achievements.tile512=true;if(maxTile>=2048){achievements.tile2048=true;if(!won){won=true;showModal('🎉 恭喜合成 2048！','你已经达成目标！还可以继续挑战更高数字。',false)}}if(score>=1000)achievements.score1000=true;draw();if(!canMove()){if(shieldArmed&&stock.shield>0&&!shieldUsed){stock.shield--;shieldArmed=false;shieldUsed=true;let cells=[];for(let r=0;r<4;r++)for(let c=0;c<4;c++)cells.push([r,c]);let [rr,cc]=cells[Math.floor(Math.random()*cells.length)];grid[rr][cc]=0;$('message').textContent='护盾自动触发！清出一个空格，获得额外机会。';draw()}else{over=true;showModal('棋盘已满','本局得分：'+score+'。再来一局，挑战更高纪录！',false)}}}
+function showModal(t,txt,showContinue=true){$('modalTitle').textContent=t;$('modalText').textContent=txt;$('continueBtn').style.display=showContinue?'inline-block':'none';$('overlay').classList.add('show')}
+function chooseTool(k){if(paused||over)return;if(!stock[k]){$('message').textContent='这个道具已经用完了！';return}if(k==='undo'){if(!history.length){$('message').textContent='还没有可以撤销的操作';return}let s=JSON.parse(history.pop());grid=s.grid;score=s.score;moves=s.moves;combo=s.combo;maxTile=s.maxTile;stock.undo--;activeTool='';$('message').textContent='时光倒流成功！';draw();beep(520);return}
+if(k==='shield'){shieldArmed=true;shieldUsed=false;activeTool='';$('message').textContent='护盾已装备：棋盘无路可走时自动救援一次。';draw();return}
+activeTool=k;$('toolhint').textContent=k==='hammer'?'神锤：点击一个非空方块将它清除。':k==='wand'?'魔法棒：点击一个方块，让它的数字翻倍。':'闪电：点击任意一格，清除它所在的整行。';$('message').textContent='请选择棋盘目标';draw()}
+function cellAction(r,c){if(!activeTool||paused||over)return;let v=grid[r][c];if(activeTool!=='lightning'&&!v){$('message').textContent='请选中有数字的方块';return}snapshot();if(activeTool==='hammer'){grid[r][c]=0;$('message').textContent='🔨 方块已清除！'}else if(activeTool==='wand'){grid[r][c]=v*2;score+=v*2;maxTile=Math.max(maxTile,v*2);$('message').textContent='🪄 数字升级成功！'}else if(activeTool==='lightning'){grid[r]=[0,0,0,0];$('message').textContent='⚡ 整行清除！'}stock[activeTool]--;activeTool='';coins=Math.max(0,coins);if(score>best)best=score;draw();beep(780,.12)}
+function daily(){start();dailyMode=true;let seed=new Date().toISOString().slice(0,10).replaceAll('-','');$('message').textContent='每日挑战 '+seed+'：今天也来冲击 2048！';}
+function togglePause(){if(over)return;paused=!paused;if(paused)showModal('游戏暂停','休息一下，准备好后继续。',true);else $('overlay').classList.remove('show');draw()}
+$('new').onclick=()=>showModal('开始新游戏？','开始新局会重置当前棋盘。',true);
+$('startBtn').onclick=()=>{if(!grid)start();else if(over)start();else if(paused){paused=false;$('overlay').classList.remove('show');draw()}else start()};
+$('continueBtn').onclick=()=>{if(!grid)start();paused=false;$('overlay').classList.remove('show');draw()};
+$('pause').onclick=togglePause;$('sound').onclick=()=>{sound=!sound;draw()};$('daily').onclick=daily;
+['hammer','wand','undo','lightning','shield'].forEach(k=>$(k).onclick=()=>chooseTool(k));
+document.addEventListener('keydown',e=>{let map={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',a:'left',d:'right',w:'up',s:'down'};if(map[e.key]){e.preventDefault();move(map[e.key])}if(e.key==='Escape'&&activeTool){activeTool='';$('message').textContent='已取消道具';draw()}});
+let startX=0,startY=0;boardEl.addEventListener('touchstart',e=>{let t=e.changedTouches[0];startX=t.clientX;startY=t.clientY},{passive:true});boardEl.addEventListener('touchend',e=>{let t=e.changedTouches[0],dx=t.clientX-startX,dy=t.clientY-startY;if(Math.max(Math.abs(dx),Math.abs(dy))<25)return;move(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'))},{passive:true});
+if(!load()){grid=empty();addTile();addTile()}draw();$('overlay').classList.add('show');
 })();
 </script>
-</body>
-</html>
+</body></html>
